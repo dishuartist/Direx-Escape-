@@ -1,5 +1,6 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
     <meta name="google-site-verification" content="google908ead075bdce4ac" />
 
     <!-- SEO Meta Tags -->
-    <title>Direx Escape - Download Official APK for Android</title>
+    <title>Direx Escape — Official Android APK Download | Commander Dishu</title>
     <meta name="title" content="Direx Escape - Download Official APK for Android">
     <meta name="description" content="Direx Escape by Commander Dishu. Official puzzle logic game for Android. Download Direx Escape APK directly from GitHub.">
     <meta name="keywords" content="Direx Escape, Direx Escape game, Direx Escape APK, Direx Escape download, Commander Dishu, Direx game">
@@ -22,303 +23,2051 @@
     <meta property="og:description" content="Directional arrow puzzle logic game. Free direct APK download.">
     <meta property="og:image" content="https://dishuartist.github.io/Direx-Escape-/file_0000000060708208a77c2fdd2a4f3292.png">
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary: #00e5ff;
-            --accent: #ff4b2b;
-            --bg-dark: #070b12;
-            --card-bg: rgba(18, 26, 43, 0.85);
-            --border: rgba(0, 229, 255, 0.2);
-            --text-muted: #8fa0bc;
+            --bg-base: #050811;
+            --bg-elevated: #0a1020;
+            --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(0, 229, 255, 0.04) 100%);
+            --glass-bg-strong: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(20, 30, 52, 0.72) 55%, rgba(8, 15, 30, 0.85) 100%);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-border-bright: rgba(255, 255, 255, 0.24);
+            --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+            --cyan: #22d3ee;
+            --cyan-deep: #0284c7;
+            --indigo: #6366f1;
+            --emerald: #34d399;
+            --amber: #fbbf24;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --max-w: 1120px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 60%),
-                radial-gradient(circle at 10% 80%, rgba(255, 75, 43, 0.08) 0%, transparent 40%);
-            padding: 0 16px 40px;
+        html {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Navbar */
-        nav {
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.16), transparent 65%),
+                radial-gradient(ellipse 55% 40% at 88% 22%, rgba(99, 102, 241, 0.14), transparent 60%),
+                radial-gradient(ellipse 50% 45% at 12% 78%, rgba(2, 132, 199, 0.11), transparent 60%);
+            position: relative;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Precision Architectural Grid Backdrop */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 25%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 25%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
             width: 100%;
-            max-width: 900px;
-            padding: 20px 0;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Liquid Glass Primitive (Lightweight & GPU-Friendly for Android) */
+        .liquid-glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                var(--glass-specular),
+                0 20px 48px -18px rgba(0, 0, 0, 0.72);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .liquid-glass::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                360px circle at var(--mx, 50%) var(--my, 0%),
+                rgba(255, 255, 255, 0.09),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .liquid-glass:hover::after {
+            opacity: 1;
+        }
+
+        .liquid-glass:hover {
+            border-color: var(--glass-border-bright);
+        }
+
+        /* Floating Liquid Glass Navbar */
+        .nav-wrap {
+            position: sticky;
+            top: 14px;
+            z-index: 50;
+            padding: 14px 20px 0;
+        }
+
+        .navbar {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            height: 62px;
+            padding: 0 14px 0 18px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(16, 24, 42, 0.84) 0%, rgba(10, 15, 28, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                0 14px 36px -10px rgba(0, 0, 0, 0.75);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            margin-bottom: 30px;
+            gap: 16px;
         }
-        .nav-brand {
+
+        .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-weight: 800;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
         }
-        .nav-logo {
-            width: 40px;
-            height: 40px;
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            border: 1px solid var(--border);
-            object-fit: cover;
-        }
-
-        /* Hero Box */
-        .hero {
-            max-width: 580px;
-            width: 100%;
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 36px 24px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 229, 255, 0.1);
-            margin-bottom: 36px;
-        }
-
-        .hero-logo {
-            width: 120px;
-            height: 120px;
-            border-radius: 26px;
-            box-shadow: 0 12px 30px rgba(0, 229, 255, 0.35);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            margin-bottom: 20px;
-            object-fit: cover;
-        }
-
-        h1 {
-            font-size: 1.9rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        .author {
-            color: var(--primary);
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin-bottom: 12px;
-        }
-
-        .tagline {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin-bottom: 24px;
-        }
-
-        /* Specs Bar */
-        .specs {
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 14px rgba(34, 211, 238, 0.25);
+            background: #0d1629;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            background: rgba(10, 16, 26, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 14px 10px;
-            margin-bottom: 28px;
-        }
-        .spec-item span {
-            display: block;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-        .spec-item strong {
-            font-size: 0.92rem;
-            color: #e2e8f0;
+            place-items: center;
         }
 
-        /* Download Button */
-        .btn-main {
+        .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
             display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 999px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #03111c;
+            background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 50%, #38bdf8 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 20px rgba(34, 211, 238, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 26px rgba(34, 211, 238, 0.45);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            cursor: pointer;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
-            color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 114, 255, 0.45);
-            transition: all 0.2s ease;
         }
-        .btn-main:active {
+
+        .mobile-drawer {
+            display: none;
+            max-width: var(--max-w);
+            margin: 10px auto 0;
+            padding: 12px;
+            border-radius: 22px;
+            background: rgba(11, 18, 34, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8);
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 11px 14px;
+            border-radius: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .mobile-drawer a:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 56px 0 44px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #a5f3fc;
+            letter-spacing: 0.02em;
+            margin-bottom: 22px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 10px var(--emerald);
+            animation: pulse 2.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+            font-weight: 700;
+            line-height: 1.03;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 45%, #818cf8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.06rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin-bottom: 28px;
+            line-height: 1.65;
+        }
+
+        .hero-subtitle strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Primary Liquid Glass Download CTA */
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .btn-liquid-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 26px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #04131f;
+            background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 42%, #0ea5e9 100%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                inset 0 2px 1px rgba(255, 255, 255, 0.7),
+                inset 0 -2px 4px rgba(2, 132, 199, 0.35),
+                0 16px 36px -8px rgba(14, 165, 233, 0.55);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-liquid-primary::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+        }
+
+        .btn-liquid-primary:hover::before {
+            left: 140%;
+        }
+
+        .btn-liquid-primary:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 2px 1px rgba(255, 255, 255, 0.8),
+                0 20px 42px -8px rgba(34, 211, 238, 0.65);
+        }
+
+        .btn-liquid-primary:active {
             transform: scale(0.98);
         }
 
-        .safe-badge {
-            margin-top: 16px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: flex;
+        .btn-liquid-secondary {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 9px;
+            padding: 15px 22px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
         }
 
-        /* Gameplay Screenshots Preview */
-        .section-title {
-            text-align: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
+        .btn-liquid-secondary:hover {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
         }
 
-        .gallery {
-            max-width: 650px;
-            width: 100%;
+        /* Trust / Telemetry Strip */
+        .trust-strip {
             display: flex;
-            justify-content: center;
-            gap: 20px;
             flex-wrap: wrap;
-            margin-bottom: 40px;
+            gap: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .phone-frame {
-            width: 200px;
+        .trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .trust-item svg {
+            color: var(--cyan);
+            flex-shrink: 0;
+        }
+
+        /* Hero Showcase Card (Right Column) */
+        .hero-visual {
+            position: relative;
+        }
+
+        .showcase-card {
+            border-radius: var(--radius-xl);
+            padding: 26px;
+            background: var(--glass-bg-strong);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 30px 64px -20px rgba(0, 0, 0, 0.85),
+                0 0 0 1px rgba(34, 211, 238, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-top {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .app-icon-frame {
+            width: 82px;
+            height: 82px;
             border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.7);
-            border: 3px solid rgba(255, 255, 255, 0.12);
-            background: #000;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 14px 30px rgba(0, 0, 0, 0.55),
+                0 0 24px rgba(34, 211, 238, 0.22);
+            background: #0d1629;
+            display: grid;
+            place-items: center;
         }
-        .phone-frame img {
+
+        .app-icon-frame img {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
             display: block;
         }
 
-        /* Highlights */
-        .features {
-            max-width: 580px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 40px;
-        }
-        .feature-card {
-            background: rgba(18, 26, 43, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 16px;
-            border-radius: 16px;
-        }
-        .feature-card h3 {
-            font-size: 0.95rem;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-        .feature-card p {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            line-height: 1.4;
+        .app-meta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 3px;
         }
 
-        footer {
-            color: #4b5563;
-            font-size: 0.8rem;
+        .app-meta .dev-name {
+            font-size: 0.84rem;
+            color: var(--cyan);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .spec-tile {
+            background: rgba(5, 10, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 10px;
             text-align: center;
+        }
+
+        .spec-tile .label {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .spec-tile .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .release-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(34, 211, 238, 0.06);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 14px;
+            padding: 11px 14px;
+        }
+
+        .release-file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .release-file-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #e0f2fe;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .copy-link-btn {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .copy-link-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Section Headers */
+        section {
+            padding: 44px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+        }
+
+        .section-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            margin-bottom: 6px;
+        }
+
+        .section-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            max-width: 460px;
+        }
+
+        /* Gameplay Screenshots Showcase */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .shot-card {
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .shot-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .shot-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .shot-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--cyan);
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .phone-stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.11), rgba(4, 7, 15, 0.7) 75%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .device-bezel {
+            width: 100%;
+            max-width: 240px;
+            border-radius: 28px;
+            padding: 8px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04));
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            position: relative;
+        }
+
+        .device-bezel:hover {
+            transform: translateY(-4px) scale(1.015);
+        }
+
+        .device-screen {
+            border-radius: 21px;
+            overflow: hidden;
+            background: #060a14;
+            aspect-ratio: 9 / 19;
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .device-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(5, 8, 17, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .shot-caption {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        /* Interactive Playable Mini-Puzzle */
+        .demo-shell {
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .demo-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+        }
+
+        .demo-info p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 18px;
+        }
+
+        .demo-hud {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .hud-pill {
+            background: rgba(6, 10, 20, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 11px 12px;
+        }
+
+        .hud-pill span {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .hud-pill strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+        }
+
+        .demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .demo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .demo-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(34, 211, 238, 0.45);
+        }
+
+        .demo-status {
+            margin-top: 14px;
+            min-height: 22px;
+            font-size: 0.84rem;
+            color: var(--cyan);
+            font-weight: 500;
+        }
+
+        .puzzle-board-wrap {
+            background: rgba(4, 8, 16, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            aspect-ratio: 1 / 1;
+        }
+
+        .arrow-tile {
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: linear-gradient(155deg, rgba(34, 211, 238, 0.18), rgba(15, 23, 42, 0.85));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 14px rgba(0, 0, 0, 0.4);
+            color: #e0f2fe;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.2s ease, background 0.2s ease;
+            position: relative;
+        }
+
+        .arrow-tile:hover {
+            border-color: var(--cyan);
+            transform: scale(1.04);
+        }
+
+        .arrow-tile.hint-glow {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            background: linear-gradient(155deg, rgba(52, 211, 153, 0.28), rgba(15, 23, 42, 0.85));
+        }
+
+        .arrow-tile.blocked {
+            animation: shake 0.32s ease;
+            border-color: #fb7185;
+            background: linear-gradient(155deg, rgba(251, 113, 133, 0.25), rgba(15, 23, 42, 0.85));
+        }
+
+        .arrow-tile.cleared {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.5);
+        }
+
+        .empty-slot {
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.06);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Bento Features Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 18px;
+        }
+
+        .bento-card {
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
+        .span-4 { grid-column: span 4; }
+        .span-8 { grid-column: span 8; }
+
+        .icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, rgba(34, 211, 238, 0.18), rgba(99, 102, 241, 0.14));
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            color: var(--cyan);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .bento-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .bento-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .fps-meter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(5, 9, 18, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .fps-bar {
+            flex: 1;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .fps-fill {
+            width: 96%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cyan), var(--emerald));
+        }
+
+        .fps-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        /* Install Guide & FAQ */
+        .install-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .step-card {
+            border-radius: var(--radius-lg);
+            padding: 22px;
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--cyan);
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.22);
+        }
+
+        .step-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.02rem;
+            margin-bottom: 6px;
+        }
+
+        .step-card p {
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .faq-item {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .faq-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 16px 20px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .faq-chevron {
+            transition: transform 0.25s ease;
+            color: var(--cyan);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-body {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-body {
+            display: block;
+        }
+
+        /* Bottom Download Banner */
+        .bottom-cta {
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.16), transparent 65%),
+                var(--glass-bg-strong);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 24px 60px -18px rgba(0, 0, 0, 0.8);
+            margin-top: 12px;
+        }
+
+        .bottom-cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            margin-bottom: 10px;
+        }
+
+        .bottom-cta p {
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 22px;
+            font-size: 0.94rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 48px;
+            padding: 28px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan);
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 14, 0.9);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 380px;
+            width: 100%;
+            border-radius: 26px;
+            padding: 12px;
+            background: rgba(14, 22, 40, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox-inner img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .lightbox-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 6px 4px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .lightbox-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(12, 22, 40, 0.95);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+            color: #e0f2fe;
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 120;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .demo-shell {
+                grid-template-columns: 1fr;
+            }
+            .puzzle-board-wrap {
+                max-width: 340px;
+                width: 100%;
+                margin: 0 auto;
+            }
+            .span-7, .span-5, .span-4, .span-8 {
+                grid-column: span 12;
+            }
+            .install-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: inline-flex;
+            }
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 36px 0 28px;
+            }
+            .cta-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-liquid-primary,
+            .btn-liquid-secondary {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <nav>
-        <div class="nav-brand">
-            <img src="file_0000000060708208a77c2fdd2a4f3292.png" alt="Direx" class="nav-logo">
-            <span>DIREX ESCAPE</span>
-        </div>
-        <span style="font-size: 0.8rem; color: var(--text-muted);">Android</span>
-    </nav>
+    <!-- Floating Liquid Glass Navbar -->
+    <div class="nav-wrap">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="#top" class="brand">
+                <span class="brand-icon">
+                    <img
+                        src="https://dishuartist.github.io/Direx-Escape-/file_0000000060708208a77c2fdd2a4f3292.png"
+                        alt="Direx Escape Logo"
+                        data-fallback="logo"
+                    >
+                </span>
+                <span class="brand-text">Direx Escape</span>
+            </a>
 
-    <!-- Main Card -->
-    <div class="hero">
-        <img src="file_0000000060708208a77c2fdd2a4f3292.png" alt="Direx Escape Logo" class="hero-logo">
-        <h1>DIREX ESCAPE</h1>
-        <div class="author">By Commander Dishu</div>
-        <p class="tagline">Directional arrow puzzle adventure! Clear the grid, solve paths, and escape.</p>
+            <ul class="nav-links">
+                <li><a href="#preview">Preview</a></li>
+                <li><a href="#demo">Try Logic</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#install">Install Guide</a></li>
+            </ul>
 
-        <div class="specs">
-            <div class="spec-item">
-                <span>Format</span>
-                <strong>APK</strong>
+            <div class="nav-actions">
+                <a
+                    href="https://github.com/dishuartist/Direx-Escape-/releases/download/V1.2.0/direx_escape.1.apk"
+                    class="nav-cta"
+                    download
+                    data-download-trigger
+                >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Get APK</span>
+                </a>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
             </div>
-            <div class="spec-item">
-                <span>Version</span>
-                <strong>v1.0</strong>
-            </div>
-            <div class="spec-item">
-                <span>OS</span>
-                <strong>Android 7.0+</strong>
-            </div>
-        </div>
+        </nav>
 
-        <a href="https://github.com/dishuartist/Direx-Escape-/releases/download/v1.0/Direx_Escape.apk" class="btn-main" download>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download Direx Escape APK
-        </a>
-
-        <div class="safe-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            Verified Release &bull; Safe Direct Download
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#preview" data-drawer-link>Gameplay Preview</a>
+            <a href="#demo" data-drawer-link>Try Interactive Logic</a>
+            <a href="#features" data-drawer-link>Features &amp; Specs</a>
+            <a href="#install" data-drawer-link>How to Install APK</a>
         </div>
     </div>
 
-    <!-- Screenshots Preview -->
-    <div class="section-title">Gameplay Preview</div>
-    <div class="gallery">
-        <div class="phone-frame">
-            <img src="Screenshot_20261004_124806_Direx%20Escape.jpg" alt="Menu Screen">
-        </div>
-        <div class="phone-frame">
-            <img src="Screenshot_20261004_124820_Direx%20Escape.jpg" alt="Puzzle Gameplay">
-        </div>
-    </div>
+    <main id="top" class="container">
 
-    <!-- Feature Cards -->
-    <div class="features">
-        <div class="feature-card">
-            <h3>🧩 Smart Puzzles</h3>
-            <p>Engaging arrow-matching levels that challenge your spatial awareness.</p>
-        </div>
-        <div class="feature-card">
-            <h3>⚡ Fast & Lightweight</h3>
-            <p>Smooth 60 FPS performance optimized for all Android devices.</p>
-        </div>
-    </div>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div>
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        <span>Official Release &bull; v1.2.0 &bull; Android 7.0+</span>
+                    </div>
 
+                    <h1 class="hero-title">
+                        Clear the Grid.<br>
+                        <span>Master the Escape.</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        <strong>Direx Escape</strong> is a crisp directional-arrow logic puzzle built for Android by <strong>Commander Dishu</strong>. Read the grid, spot unobstructed paths, and clear every tile with surgical precision.
+                    </p>
+
+                    <div class="cta-row">
+                        <a
+                            href="https://github.com/dishuartist/Direx-Escape-/releases/download/V1.2.0/direx_escape.1.apk"
+                            class="btn-liquid-primary"
+                            download
+                            data-download-trigger
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Download Direx Escape APK</span>
+                        </a>
+
+                        <a href="#demo" class="btn-liquid-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <span>Play Mini Demo</span>
+                        </a>
+                    </div>
+
+                    <div class="trust-strip">
+                        <div class="trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                            <span>Verified GitHub Release</span>
+                        </div>
+                        <div class="trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>60 FPS Lightweight Build</span>
+                        </div>
+                        <div class="trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                            <span>Direct APK &bull; No Redirects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Liquid Glass Release Card -->
+                <div class="hero-visual">
+                    <div class="showcase-card liquid-glass" data-glass>
+                        <div class="showcase-top">
+                            <div class="app-icon-frame">
+                                <img
+                                    src="https://dishuartist.github.io/Direx-Escape-/file_0000000060708208a77c2fdd2a4f3292.png"
+                                    alt="Direx Escape App Icon"
+                                    data-fallback="logo"
+                                >
+                            </div>
+                            <div class="app-meta">
+                                <h2>DIREX ESCAPE</h2>
+                                <div class="dev-name">By Commander Dishu</div>
+                                <div class="tag-row">
+                                    <span class="mini-tag">PUZZLE</span>
+                                    <span class="mini-tag">LOGIC</span>
+                                    <span class="mini-tag">OFFLINE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="spec-grid">
+                            <div class="spec-tile">
+                                <span class="label">Format</span>
+                                <span class="value">APK</span>
+                            </div>
+                            <div class="spec-tile">
+                                <span class="label">Version</span>
+                                <span class="value">v1.2.0</span>
+                            </div>
+                            <div class="spec-tile">
+                                <span class="label">Android</span>
+                                <span class="value">7.0+</span>
+                            </div>
+                        </div>
+
+                        <div class="release-box">
+                            <div class="release-file">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                                <span class="release-file-name">direx_escape.1.apk</span>
+                            </div>
+                            <button type="button" class="copy-link-btn" id="copyLinkBtn">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span>Copy URL</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gameplay Preview Screenshots -->
+        <section id="preview">
+            <div class="section-head">
+                <div>
+                    <div class="section-eyebrow">In-Game Capture</div>
+                    <h2 class="section-heading">Gameplay Preview</h2>
+                </div>
+                <p class="section-desc">Tap any device frame to inspect the full-resolution Android capture.</p>
+            </div>
+
+            <div class="preview-grid">
+                <article class="shot-card liquid-glass" data-glass>
+                    <div class="shot-header">
+                        <h3 class="shot-title">Main Menu &amp; Hub</h3>
+                        <span class="shot-badge">SCREEN 01</span>
+                    </div>
+                    <div class="phone-stage">
+                        <div class="device-bezel" data-lightbox-src="https://dishuartist.github.io/Direx-Escape-/Screenshot_20261004_124806_Direx%20Escape.jpg" data-lightbox-title="Direx Escape — Main Menu">
+                            <div class="device-screen">
+                                <img
+                                    src="https://dishuartist.github.io/Direx-Escape-/Screenshot_20261004_124806_Direx%20Escape.jpg"
+                                    alt="Direx Escape Menu Screen"
+                                    loading="lazy"
+                                    data-fallback="screen1"
+                                >
+                                <span class="zoom-hint">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                    Inspect
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="shot-caption">Clean, distraction-free launch interface designed for instant level entry.</p>
+                </article>
+
+                <article class="shot-card liquid-glass" data-glass>
+                    <div class="shot-header">
+                        <h3 class="shot-title">Directional Puzzle Grid</h3>
+                        <span class="shot-badge">SCREEN 02</span>
+                    </div>
+                    <div class="phone-stage">
+                        <div class="device-bezel" data-lightbox-src="https://dishuartist.github.io/Direx-Escape-/Screenshot_20261004_124820_Direx%20Escape.jpg" data-lightbox-title="Direx Escape — Puzzle Gameplay">
+                            <div class="device-screen">
+                                <img
+                                    src="https://dishuartist.github.io/Direx-Escape-/Screenshot_20261004_124820_Direx%20Escape.jpg"
+                                    alt="Direx Escape Puzzle Gameplay"
+                                    loading="lazy"
+                                    data-fallback="screen2"
+                                >
+                                <span class="zoom-hint">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                    Inspect
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="shot-caption">Plan every move carefully—each arrow unlocks new escape lanes across the board.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Interactive Mini-Puzzle Demo -->
+        <section id="demo">
+            <div class="section-head">
+                <div>
+                    <div class="section-eyebrow">Interactive Preview</div>
+                    <h2 class="section-heading">Test the Core Logic</h2>
+                </div>
+                <p class="section-desc">Tap an arrow tile with a clear path to the edge of the board to launch it out.</p>
+            </div>
+
+            <div class="demo-shell liquid-glass" data-glass>
+                <div class="demo-info">
+                    <h3>Mini Escape Sandbox</h3>
+                    <p>
+                        Get a feel for directional spatial puzzles right in your browser. Tiles blocked by another arrow stay locked until you clear their lane.
+                    </p>
+
+                    <div class="demo-hud">
+                        <div class="hud-pill">
+                            <span>Pattern</span>
+                            <strong id="demoLevel">01 / 03</strong>
+                        </div>
+                        <div class="hud-pill">
+                            <span>Remaining</span>
+                            <strong id="demoRemaining">0</strong>
+                        </div>
+                        <div class="hud-pill">
+                            <span>Moves</span>
+                            <strong id="demoMoves">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="demo-controls">
+                        <button type="button" class="demo-btn" id="hintBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>Highlight Move</span>
+                        </button>
+                        <button type="button" class="demo-btn" id="resetBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            </svg>
+                            <span>Reset Board</span>
+                        </button>
+                        <button type="button" class="demo-btn" id="nextLevelBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            <span>Next Pattern</span>
+                        </button>
+                    </div>
+
+                    <div class="demo-status" id="demoStatus" aria-live="polite">
+                        Select an unobstructed arrow to begin clearing the grid.
+                    </div>
+                </div>
+
+                <div class="puzzle-board-wrap">
+                    <div class="puzzle-grid" id="puzzleGrid" role="grid" aria-label="Interactive Direx Escape mini puzzle"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features">
+            <div class="section-head">
+                <div>
+                    <div class="section-eyebrow">Built With Precision</div>
+                    <h2 class="section-heading">Why Players Enjoy Direx Escape</h2>
+                </div>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-card liquid-glass span-7" data-glass>
+                    <div class="icon-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Smart Directional Logic</h3>
+                        <p>Every stage is crafted to test spatial awareness and sequencing. Spot chain reactions, unlock blocked corridors, and clear the entire grid without getting trapped.</p>
+                    </div>
+                </div>
+
+                <div class="bento-card liquid-glass span-5" data-glass>
+                    <div class="icon-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Fast &amp; Lightweight</h3>
+                        <p>Tuned for fluid 60 FPS responsiveness across budget and flagship Android phones alike.</p>
+                    </div>
+                    <div class="fps-meter">
+                        <div class="fps-bar"><div class="fps-fill"></div></div>
+                        <span class="fps-label">60 FPS</span>
+                    </div>
+                </div>
+
+                <div class="bento-card liquid-glass span-5" data-glass>
+                    <div class="icon-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                            <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Zero Distractions</h3>
+                        <p>Play offline anywhere without forced sign-ins or heavy background bloat.</p>
+                    </div>
+                </div>
+
+                <div class="bento-card liquid-glass span-7" data-glass>
+                    <div class="icon-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Official Direct GitHub Distribution</h3>
+                        <p>Hosted straight on Commander Dishu's official GitHub repository—no sketchy mirror sites, wrapped installers, or countdown timers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Install Guide & FAQ -->
+        <section id="install">
+            <div class="section-head">
+                <div>
+                    <div class="section-eyebrow">Quick Setup</div>
+                    <h2 class="section-heading">How to Install on Android</h2>
+                </div>
+            </div>
+
+            <div class="install-grid">
+                <div class="step-card liquid-glass" data-glass>
+                    <span class="step-num">STEP 01</span>
+                    <h3>Download the APK</h3>
+                    <p>Tap any Download button on this page to fetch <strong>direx_escape.1.apk</strong> directly from GitHub Releases.</p>
+                </div>
+                <div class="step-card liquid-glass" data-glass>
+                    <span class="step-num">STEP 02</span>
+                    <h3>Allow Browser Install</h3>
+                    <p>Open the downloaded file. If Android asks, enable <strong>Install unknown apps</strong> for your browser once.</p>
+                </div>
+                <div class="step-card liquid-glass" data-glass>
+                    <span class="step-num">STEP 03</span>
+                    <h3>Install &amp; Play</h3>
+                    <p>Tap <strong>Install</strong>, launch Direx Escape from your home screen, and start solving directional grids.</p>
+                </div>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item liquid-glass">
+                    <button type="button" class="faq-btn" aria-expanded="false">
+                        <span>Is this Direx Escape APK official and safe?</span>
+                        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-body">
+                        Yes. The download button links directly to the official GitHub Release published by Commander Dishu (Dishu Artist) with zero third-party repackaging.
+                    </div>
+                </div>
+
+                <div class="faq-item liquid-glass">
+                    <button type="button" class="faq-btn" aria-expanded="false">
+                        <span>Which Android versions are supported?</span>
+                        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-body">
+                        Direx Escape v1.2.0 runs smoothly on Android 7.0 (Nougat) and all newer Android versions, optimized for low-RAM and flagship devices alike.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Banner -->
+        <section>
+            <div class="bottom-cta">
+                <h2>Ready to Escape the Grid?</h2>
+                <p>Get the official v1.2.0 Android build directly from GitHub and start playing in seconds.</p>
+                <a
+                    href="https://github.com/dishuartist/Direx-Escape-/releases/download/V1.2.0/direx_escape.1.apk"
+                    class="btn-liquid-primary"
+                    download
+                    data-download-trigger
+                >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download Direx Escape v1.2.0 APK</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
     <footer>
-        &copy; 2026 Direx Escape &bull; Dishu Artist
+        <div class="container footer-inner">
+            <span>&copy; 2026 Direx Escape &bull; Commander Dishu (Dishu Artist)</span>
+            <div class="footer-links">
+                <a href="https://github.com/dishuartist/Direx-Escape-/releases/download/V1.2.0/direx_escape.1.apk" download>Direct APK</a>
+                <a href="#preview">Screenshots</a>
+                <a href="#install">Install Guide</a>
+            </div>
+        </div>
     </footer>
 
+    <!-- Fullscreen Screenshot Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+        <div class="lightbox-inner">
+            <img id="lightboxImg" src="" alt="Screenshot enlarged view">
+            <div class="lightbox-bar">
+                <span id="lightboxTitle">Gameplay Capture</span>
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            const APK_URL = 'https://github.com/dishuartist/Direx-Escape-/releases/download/V1.2.0/direx_escape.1.apk';
+
+            /* 1. Toast Helper */
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(message) {
+                if (!toastEl) return;
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastEl.classList.remove('show');
+                }, 2800);
+            }
+
+            /* 2. Mobile Navigation Drawer */
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            if (menuToggle && mobileDrawer) {
+                menuToggle.addEventListener('click', function () {
+                    const isOpen = mobileDrawer.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', String(isOpen));
+                });
+                mobileDrawer.querySelectorAll('[data-drawer-link]').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileDrawer.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            /* 3. Liquid Glass Pointer Specular Highlight (Desktop/Pointer) */
+            document.querySelectorAll('[data-glass]').forEach(function (card) {
+                card.addEventListener('pointermove', function (e) {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                });
+            });
+
+            /* 4. Download Trigger Feedback */
+            document.querySelectorAll('[data-download-trigger]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    showToast('Starting direx_escape.1.apk download...');
+                });
+            });
+
+            /* 5. Copy Direct APK URL */
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            if (copyLinkBtn) {
+                copyLinkBtn.addEventListener('click', function () {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(APK_URL).then(function () {
+                            showToast('APK download link copied');
+                        }).catch(fallbackCopy);
+                    } else {
+                        fallbackCopy();
+                    }
+                });
+            }
+
+            function fallbackCopy() {
+                const ta = document.createElement('textarea');
+                ta.value = APK_URL;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('APK download link copied');
+                } catch (err) {
+                    showToast('Download link ready');
+                }
+                document.body.removeChild(ta);
+            }
+
+            /* 6. Graceful Fallback Art if External GitHub Images Fail Offline */
+            const fallbackSVGs = {
+                logo: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+                    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#312e81"/></linearGradient></defs>' +
+                    '<rect width="120" height="120" rx="26" fill="url(#g)"/>' +
+                    '<path d="M34 60h46m0 0L60 40m20 20L60 80" stroke="#e0f2fe" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                    '</svg>'
+                ),
+                screen1: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 570">' +
+                    '<rect width="270" height="570" fill="#070d1a"/>' +
+                    '<circle cx="135" cy="180" r="64" fill="#0ea5e9" fill-opacity="0.16" stroke="#22d3ee" stroke-width="2"/>' +
+                    '<path d="M110 180h50m0 0l-18-18m18 18l-18 18" stroke="#67e8f9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                    '<text x="135" y="295" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-weight="700" font-size="22">DIREX ESCAPE</text>' +
+                    '<rect x="55" y="340" width="160" height="48" rx="14" fill="#22d3ee"/>' +
+                    '<text x="135" y="370" text-anchor="middle" fill="#04131f" font-family="sans-serif" font-weight="700" font-size="15">PLAY</text>' +
+                    '</svg>'
+                ),
+                screen2: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 570">' +
+                    '<rect width="270" height="570" fill="#070d1a"/>' +
+                    '<text x="135" y="92" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-weight="600" font-size="14">LEVEL 01</text>' +
+                    '<g fill="#122038" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5">' +
+                    '<rect x="35" y="150" width="60" height="60" rx="12"/><rect x="105" y="150" width="60" height="60" rx="12"/><rect x="175" y="150" width="60" height="60" rx="12"/>' +
+                    '<rect x="35" y="220" width="60" height="60" rx="12"/><rect x="105" y="220" width="60" height="60" rx="12"/><rect x="175" y="220" width="60" height="60" rx="12"/>' +
+                    '<rect x="35" y="290" width="60" height="60" rx="12"/><rect x="105" y="290" width="60" height="60" rx="12"/><rect x="175" y="290" width="60" height="60" rx="12"/>' +
+                    '</g></svg>'
+                )
+            };
+
+            document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+                img.addEventListener('error', function () {
+                    const key = img.getAttribute('data-fallback');
+                    if (fallbackSVGs[key] && img.src !== fallbackSVGs[key]) {
+                        img.src = fallbackSVGs[key];
+                    }
+                });
+            });
+
+            /* 7. Lightbox Preview Modal */
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            document.querySelectorAll('[data-lightbox-src]').forEach(function (frame) {
+                frame.addEventListener('click', function () {
+                    const innerImg = frame.querySelector('img');
+                    lightboxImg.src = innerImg ? innerImg.src : frame.getAttribute('data-lightbox-src');
+                    lightboxTitle.textContent = frame.getAttribute('data-lightbox-title') || 'Gameplay Capture';
+                    lightbox.classList.add('open');
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+            }
+
+            if (lightboxClose) {
+                lightboxClose.addEventListener('click', closeLightbox);
+            }
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                    closeLightbox();
+                }
+            });
+
+            /* 8. FAQ Accordion */
+            document.querySelectorAll('.faq-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const item = btn.closest('.faq-item');
+                    const willOpen = !item.classList.contains('active');
+                    item.classList.toggle('active', willOpen);
+                    btn.setAttribute('aria-expanded', String(willOpen));
+                });
+            });
+
+            /* 9. Interactive Playable Mini Directional Puzzle */
+            // Directions: U (up), D (down), L (left), R (right), null (empty)
+            // Every level is verified 100% solvable.
+            const LEVELS = [
+                [
+                    'U', 'R', 'U', 'R',
+                    'L', 'U', 'R', 'D',
+                    'L', 'D', 'L', 'D',
+                    'L', 'D', 'D', 'R'
+                ],
+                [
+                    'L', 'U', 'U', 'R',
+                    'U', 'R', 'U', 'R',
+                    'L', 'L', 'D', 'D',
+                    'D', 'L', 'R', 'D'
+                ],
+                [
+                    'U', 'L', 'R', 'U',
+                    'U', 'U', 'L', 'R',
+                    'L', 'D', 'R', 'D',
+                    'L', 'D', 'L', 'R'
+                ]
+            ];
+
+            const ROTATION = { U: 0, R: 90, D: 180, L: 270 };
+            const puzzleGrid = document.getElementById('puzzleGrid');
+            const demoLevelEl = document.getElementById('demoLevel');
+            const demoRemainingEl = document.getElementById('demoRemaining');
+            const demoMovesEl = document.getElementById('demoMoves');
+            const demoStatusEl = document.getElementById('demoStatus');
+            const hintBtn = document.getElementById('hintBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+            let currentLevel = 0;
+            let board = [];
+            let moves = 0;
+            let hintedIndex = -1;
+
+            function isPathClear(idx, state) {
+                const dir = state[idx];
+                if (!dir) return false;
+                let r = Math.floor(idx / 4);
+                let c = idx % 4;
+                const dr = dir === 'U' ? -1 : dir === 'D' ? 1 : 0;
+                const dc = dir === 'L' ? -1 : dir === 'R' ? 1 : 0;
+                r += dr;
+                c += dc;
+                while (r >= 0 && r < 4 && c >= 0 && c < 4) {
+                    if (state[r * 4 + c] !== null) return false;
+                    r += dr;
+                    c += dc;
+                }
+                return true;
+            }
+
+            function loadLevel(levelIndex) {
+                currentLevel = levelIndex % LEVELS.length;
+                board = LEVELS[currentLevel].slice();
+                moves = 0;
+                hintedIndex = -1;
+                demoStatusEl.textContent = 'Select an unobstructed arrow to begin clearing the grid.';
+                renderBoard();
+            }
+
+            function renderBoard() {
+                const remaining = board.filter(Boolean).length;
+                demoLevelEl.textContent = '0' + (currentLevel + 1) + ' / 0' + LEVELS.length;
+                demoRemainingEl.textContent = String(remaining);
+                demoMovesEl.textContent = String(moves);
+
+                puzzleGrid.innerHTML = '';
+                board.forEach(function (dir, idx) {
+                    if (!dir) {
+                        const empty = document.createElement('div');
+                        empty.className = 'empty-slot';
+                        puzzleGrid.appendChild(empty);
+                        return;
+                    }
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'arrow-tile' + (idx === hintedIndex ? ' hint-glow' : '');
+                    btn.setAttribute('aria-label', 'Arrow pointing ' + dir);
+                    btn.innerHTML =
+                        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(' + ROTATION[dir] + 'deg)" aria-hidden="true">' +
+                        '<line x1="12" y1="19" x2="12" y2="5"></line>' +
+                        '<polyline points="5 12 12 5 19 12"></polyline>' +
+                        '</svg>';
+
+                    btn.addEventListener('click', function () {
+                        if (isPathClear(idx, board)) {
+                            board[idx] = null;
+                            moves += 1;
+                            hintedIndex = -1;
+                            const left = board.filter(Boolean).length;
+                            if (left === 0) {
+                                demoStatusEl.textContent = 'Grid cleared in ' + moves + ' moves! Try the next pattern or download the full APK.';
+                                showToast('Grid Escaped!');
+                            } else {
+                                demoStatusEl.textContent = 'Lane cleared — ' + left + ' tiles remaining.';
+                            }
+                            renderBoard();
+                        } else {
+                            btn.classList.remove('blocked');
+                            void btn.offsetWidth;
+                            btn.classList.add('blocked');
+                            demoStatusEl.textContent = 'Path blocked! Clear the tile in front of this arrow first.';
+                        }
+                    });
+
+                    puzzleGrid.appendChild(btn);
+                });
+            }
+
+            if (hintBtn) {
+                hintBtn.addEventListener('click', function () {
+                    const solvableIdx = board.findIndex(function (dir, idx) {
+                        return dir !== null && isPathClear(idx, board);
+                    });
+                    if (solvableIdx !== -1) {
+                        hintedIndex = solvableIdx;
+                        demoStatusEl.textContent = 'Highlighted an arrow with a clear escape lane.';
+                        renderBoard();
+                    } else {
+                        demoStatusEl.textContent = 'Board already cleared! Tap Next Pattern to play another.';
+                    }
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    loadLevel(currentLevel);
+                });
+            }
+
+            if (nextLevelBtn) {
+                nextLevelBtn.addEventListener('click', function () {
+                    loadLevel(currentLevel + 1);
+                });
+            }
+
+            loadLevel(0);
+        })();
+    </script>
 </body>
 </html>
+```
